@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nit Nit — Everyday Essentials for Your Skin and Home</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#122B78',
+              green: '#16803C',
+              yellow: '#F5B800',
+              orange: '#F26522',
+              light: '#F8FAFC',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .hero-bg {
+      background-size: cover;
+      background-position: center top;
+      transition: background-image 0.3s ease;
+    }
+    /* Custom scrollbar for CMS drawer */
+    .cms-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .cms-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .cms-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .cms-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 antialiased overflow-x-hidden">
+
+  <!-- ======================= -->
+  <!--     NAVIGATION BAR      -->
+  <!-- ======================= -->
+  <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo Slot (Default SVG or Custom Uploaded Image) -->
+        <a href="#home" id="navLogoContainer" class="flex items-center gap-2.5 group focus:outline-none" aria-label="Brand Home">
+          <!-- Rendered by JS -->
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+          <a href="#home" class="hover:text-brand-navy transition-colors">Home</a>
+          <a href="#categories" onclick="setFilter('home')" class="hover:text-brand-green transition-colors">Home Care</a>
+          <a href="#categories" onclick="setFilter('personal')" class="hover:text-brand-orange transition-colors">Personal Care</a>
+          <a href="#about" class="hover:text-brand-navy transition-colors">About Us</a>
+          <a href="#contact" class="hover:text-brand-navy transition-colors">Contact / Wholesale</a>
+        </nav>
+
+        <!-- Right CTA + Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <a
+            id="navCtaBtn"
+            href="#products"
+            class="hidden sm:inline-flex items-center justify-center rounded-full bg-brand-navy px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-green transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand-navy/30"
+          >
+            Shop Now
+          </a>
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            class="md:hidden inline-flex items-center justify-center rounded-xl p-2.5 text-slate-600 hover:bg-slate-100 focus:outline-none"
+            aria-label="Toggle Menu"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 py-4 space-y-2 shadow-lg">
+      <a href="#home" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-700 hover:bg-slate-50">Home</a>
+      <a href="#categories" onclick="setFilter('home')" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-700 hover:bg-slate-50">Home Care</a>
+      <a href="#categories" onclick="setFilter('personal')" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-700 hover:bg-slate-50">Personal Care</a>
+      <a href="#about" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-700 hover:bg-slate-50">About Us</a>
+      <a href="#contact" class="block rounded-lg px-3 py-2.5 text-base font-medium text-slate-700 hover:bg-slate-50">Contact / Wholesale</a>
+      <a id="mobileNavCtaBtn" href="#products" class="mt-2 block w-full text-center rounded-full bg-brand-navy px-5 py-3 text-sm font-semibold text-white">Shop Now</a>
+    </div>
+  </header>
+
+  <!-- ======================= -->
+  <!--      HERO SECTION       -->
+  <!-- ======================= -->
+  <section id="home" class="relative w-full min-h-[82vh] flex items-center overflow-hidden bg-slate-50">
+    <!-- Background Photograph -->
+    <div
+      id="heroBgImage"
+      class="absolute inset-0 hero-bg"
+      style="background-image: url('127786.jpg'); background-size: cover; background-position: center top;"
+      role="img"
+      aria-label="Hero background image"
+    ></div>
+
+    <!-- Soft Translucent White Overlay (opacity controlled via CMS) -->
+    <div id="heroOverlay" class="absolute inset-0 bg-white" style="opacity: 0.65;"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-white/75 via-white/35 to-transparent pointer-events-none"></div>
+
+    <!-- Subtle decorative brand accent orbs -->
+    <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-brand-green/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute top-12 right-12 w-64 h-64 rounded-full bg-brand-yellow/15 blur-3xl"></div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 w-full">
+      <div class="max-w-2xl">
+        <!-- Brand Pill -->
+        <div class="inline-flex items-center gap-2 rounded-full bg-white/90 border border-slate-200/80 px-4 py-1.5 shadow-sm mb-6">
+          <span class="h-2.5 w-2.5 rounded-full bg-brand-green"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-brand-yellow -ml-1"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-brand-orange -ml-1"></span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-brand-navy ml-1" id="heroPillText">Home &amp; Personal Care</span>
+        </div>
+
+        <!-- Main Headline -->
+        <h1 id="heroHeadline" class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-brand-navy leading-[1.1]">
+          Everyday essentials for your skin and home.
+        </h1>
+
+        <!-- Subheadline -->
+        <p id="heroSubheadline" class="mt-6 text-lg sm:text-xl text-slate-700 leading-relaxed max-w-xl font-medium">
+          Quality home cleaners and nourishing personal care, made for daily life.
+        </p>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="mt-9 flex flex-col sm:flex-row gap-4">
+          <a
+            id="heroPrimaryCta"
+            href="#products"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-navy px-7 py-3.5 text-base font-semibold text-white shadow-md hover:bg-brand-green transition-all duration-200"
+          >
+            <span id="heroPrimaryCtaText">Explore Products</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          <button
+            id="heroSecondaryCta"
+            type="button"
+            onclick="openWholesaleModal()"
+            class="inline-flex items-center justify-center rounded-full border-2 border-brand-navy bg-white/85 px-7 py-3.5 text-base font-semibold text-brand-navy hover:bg-brand-navy hover:text-white transition-all duration-200"
+          >
+            Wholesale Inquiries
+          </button>
+        </div>
+
+        <!-- Quick Trust Strip -->
+        <div class="mt-12 grid grid-cols-3 gap-6 max-w-md pt-6 border-t border-slate-300/60">
+          <div>
+            <p class="font-display text-xl font-extrabold text-brand-navy">100%</p>
+            <p class="text-xs font-medium text-slate-600 mt-0.5">Daily-Use Safe</p>
+          </div>
+          <div>
+            <p class="font-display text-xl font-extrabold text-brand-green" id="trustCategoryCount">2 Lines</p>
+            <p class="text-xs font-medium text-slate-600 mt-0.5">Home &amp; Skin Care</p>
+          </div>
+          <div>
+            <p class="font-display text-xl font-extrabold text-brand-orange">Trusted</p>
+            <p class="text-xs font-medium text-slate-600 mt-0.5">Family Value</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= -->
+  <!--   PRODUCT CATEGORIES    -->
+  <!-- ======================= -->
+  <section id="categories" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-green">Our Product Lines</span>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-brand-navy">
+          Essentials for every room and routine.
+        </h2>
+        <p class="mt-3 text-slate-600">
+          Thoughtfully formulated to keep every corner of your home spotless and your family's skin soft and protected.
+        </p>
+      </div>
+
+      <!-- Dynamic Categories Grid -->
+      <div id="categoriesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= -->
+  <!--   FILTERABLE PRODUCTS   -->
+  <!-- ======================= -->
+  <section id="products" class="py-20 bg-brand-light border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-orange">Catalog</span>
+          <h2 class="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-brand-navy" id="catalogHeading">
+            Popular Nit Nit Essentials
+          </h2>
+        </div>
+
+        <!-- Interactive Category Filter Tabs (Dynamic) -->
+        <div id="filterTabs" class="inline-flex flex-wrap rounded-full bg-white p-1.5 shadow-sm border border-slate-200 self-start gap-1">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Cards rendered via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= -->
+  <!--   ABOUT / BRAND PROMISE -->
+  <!-- ======================= -->
+  <section id="about" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-brand-navy text-white p-8 sm:p-14 relative overflow-hidden">
+        <!-- Decorative brand color arcs -->
+        <div class="pointer-events-none absolute -right-16 -top-16 w-64 h-64 rounded-full bg-brand-green/30 blur-2xl"></div>
+        <div class="pointer-events-none absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-brand-yellow/25 blur-2xl"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-yellow" id="aboutEyebrow">About Nit Nit</span>
+            <h2 id="aboutHeading" class="mt-3 font-display text-3xl sm:text-4xl font-extrabold leading-tight">
+              Formulated for real homes and everyday family comfort.
+            </h2>
+            <p id="aboutBody" class="mt-4 text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl">
+              At Nit Nit, we believe reliable hygiene and nourishing skincare shouldn't be a luxury. Every bottle and jar is crafted with dependable ingredients to deliver consistent results you can count on day after day.
+            </p>
+          </div>
+          <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-4" id="contact">
+            <button
+              id="aboutWholesaleBtn"
+              type="button"
+              onclick="openWholesaleModal()"
+              class="w-full rounded-full bg-brand-yellow px-7 py-4 text-base font-bold text-brand-navy hover:bg-white transition-colors shadow-md"
+            >
+              Request Wholesale Catalog
+            </button>
+            <a
+              id="aboutEmailLink"
+              href="mailto:hello@nitnitcare.com"
+              class="w-full text-center rounded-full border border-white/40 px-7 py-4 text-base font-semibold text-white hover:bg-white/10 transition-colors"
+            >
+              hello@nitnitcare.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= -->
+  <!--         FOOTER          -->
+  <!-- ======================= -->
+  <footer class="bg-[#0C1D54] text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+        <!-- Brand Column -->
+        <div class="md:col-span-2">
+          <div id="footerLogoContainer">
+            <!-- Rendered by JS -->
+          </div>
+          <p id="footerTagline" class="mt-4 text-sm text-slate-300/90 max-w-sm leading-relaxed">
+            Quality home cleaners and nourishing personal care, made for daily life.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#home" class="hover:text-brand-yellow transition-colors">Home</a></li>
+            <li><a href="#categories" onclick="setFilter('home')" class="hover:text-brand-yellow transition-colors">Home Care</a></li>
+            <li><a href="#categories" onclick="setFilter('personal')" class="hover:text-brand-yellow transition-colors">Personal Care</a></li>
+            <li><a href="#about" class="hover:text-brand-yellow transition-colors">About Us</a></li>
+            <li>
+              <button type="button" onclick="openCmsAccess()" class="text-brand-yellow/90 hover:text-brand-yellow font-semibold inline-flex items-center gap-1.5 transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+                Admin / CMS
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Wholesale & Contact -->
+        <div>
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Contact</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><button onclick="openWholesaleModal()" class="hover:text-brand-yellow transition-colors">Wholesale Inquiries</button></li>
+            <li><a id="footerEmailLink" href="mailto:hello@nitnitcare.com" class="hover:text-brand-yellow transition-colors">hello@nitnitcare.com</a></li>
+            <li id="footerPhone" class="text-slate-300">+234 800 000 0000</li>
+            <li id="footerAddress" class="text-slate-400">Lagos, Nigeria</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p id="footerCopyright">© 2026 Nit Nit. All rights reserved.</p>
+        <p>Everyday essentials for your skin and home.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating CMS Quick-Access Button -->
+  <button
+    type="button"
+    onclick="openCmsAccess()"
+    title="Open CMS Admin Panel"
+    class="fixed bottom-5 left-5 z-40 inline-flex items-center gap-2 rounded-full bg-brand-navy/95 hover:bg-brand-green text-white px-4 py-2.5 text-xs font-semibold shadow-xl border border-white/20 backdrop-blur-md transition-all duration-200 hover:scale-105"
+  >
+    <svg class="w-4 h-4 text-brand-yellow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+    </svg>
+    <span>Admin / CMS</span>
+  </button>
+
+  <!-- ======================= -->
+  <!--    WHOLESALE MODAL      -->
+  <!-- ======================= -->
+  <div id="wholesaleModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+      <button
+        type="button"
+        onclick="closeWholesaleModal()"
+        class="absolute top-5 right-5 rounded-full p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+        aria-label="Close modal"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <h3 class="font-display text-2xl font-extrabold text-brand-navy">Wholesale Inquiries</h3>
+      <p class="mt-1 text-sm text-slate-600">Interested in stocking our products? Send us your details and our team will reach out with our distributor catalog.</p>
+
+      <form id="wholesaleForm" class="mt-6 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name / Business Name</label>
+          <input type="text" required placeholder="e.g., Adeola Stores" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-navy/20" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
+          <input type="email" required placeholder="you@business.com" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-navy/20" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Product Interest</label>
+          <select id="wholesaleCategorySelect" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-navy/20">
+            <option>Both Home Care &amp; Personal Care</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full rounded-full bg-brand-navy py-3 text-sm font-semibold text-white hover:bg-brand-green transition-colors">
+          Submit Inquiry
+        </button>
+      </form>
+
+      <div id="wholesaleSuccess" class="hidden mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-center">
+        <p class="text-sm font-bold text-brand-green">Thank you! Your inquiry has been received.</p>
+        <p class="text-xs text-slate-600 mt-1">We will send the wholesale catalog shortly.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= -->
+  <!--   CMS PASSWORD MODAL    -->
+  <!-- ======================= -->
+  <div id="cmsLoginModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-7 shadow-2xl relative">
+      <button
+        type="button"
+        onclick="closeCmsLogin()"
+        class="absolute top-5 right-5 rounded-full p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+        aria-label="Close login modal"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-navy/10 text-brand-navy mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+      </div>
+      <h3 class="font-display text-2xl font-extrabold text-brand-navy">CMS Admin Login</h3>
+      <p class="mt-1 text-sm text-slate-600">Enter the administrator password to edit website content, products, and files.</p>
+
+      <form id="cmsLoginForm" class="mt-6 space-y-4">
+        <div>
+          <label for="cmsPasswordInput" class="block text-xs font-semibold text-slate-700 mb-1.5">Password</label>
+          <input
+            id="cmsPasswordInput"
+            type="password"
+            required
+            autocomplete="current-password"
+            placeholder="Enter password"
+            class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-navy/20"
+          />
+          <p id="cmsLoginError" class="hidden mt-1.5 text-xs font-semibold text-red-600">Incorrect password. Please try again.</p>
+        </div>
+        <button type="submit" class="w-full rounded-full bg-brand-navy py-3 text-sm font-semibold text-white hover:bg-brand-green transition-colors">
+          Unlock CMS Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================= -->
+  <!--   CMS ADMIN DASHBOARD   -->
+  <!-- ======================= -->
+  <div id="cmsDashboard" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex justify-end">
+    <div class="bg-white w-full max-w-4xl h-full shadow-2xl flex flex-col overflow-hidden">
+      <!-- Dashboard Top Bar -->
+      <div class="bg-brand-navy text-white px-5 sm:px-7 py-4 flex items-center justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-yellow text-brand-navy font-extrabold text-sm">CMS</span>
+          <div class="min-w-0">
+            <h2 class="font-display text-lg font-extrabold truncate">Nit Nit Admin Panel</h2>
+            <p class="text-[11px] text-slate-300 truncate">Changes save to browser storage &amp; update live</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="logoutCms()"
+            class="rounded-full bg-white/10 hover:bg-white/20 px-3.5 py-1.5 text-xs font-semibold transition-colors"
+          >
+            Logout
+          </button>
+          <button
+            type="button"
+            onclick="closeCmsDashboard()"
+            class="rounded-full p-2 text-slate-200 hover:bg-white/15 hover:text-white transition-colors"
+            aria-label="Close CMS"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="border-b border-slate-200 bg-slate-50 px-4 sm:px-6 overflow-x-auto shrink-0">
+        <div class="flex gap-1 py-2 min-w-max">
+          <button data-cms-tab="branding" onclick="switchCmsTab('branding')" class="cms-tab-btn rounded-xl px-4 py-2 text-xs font-bold transition-colors bg-brand-navy text-white">Branding &amp; Nav</button>
+          <button data-cms-tab="hero" onclick="switchCmsTab('hero')" class="cms-tab-btn rounded-xl px-4 py-2 text-xs font-bold transition-colors text-slate-600 hover:bg-slate-200">Hero Section</button>
+          <button data-cms-tab="categories" onclick="switchCmsTab('categories')" class="cms-tab-btn rounded-xl px-4 py-2 text-xs font-bold transition-colors text-slate-600 hover:bg-slate-200">Categories</button>
+          <button data-cms-tab="products" onclick="switchCmsTab('products')" class="cms-tab-btn rounded-xl px-4 py-2 text-xs font-bold transition-colors text-slate-600 hover:bg-slate-200">Products</button>
+          <button data-cms-tab="about" onclick="switchCmsTab('about')" class="cms-tab-btn rounded-xl px-4 py-2 text-xs font-bold transition-colors text-slate-600 hover:bg-slate-200">About &amp; Contact</button>
+          <button data-cms-tab="media" onclick="switchCmsTab('media')" class="cms-tab-btn rounded-xl px-4 py-2 text-xs font-bold transition-colors text-slate-600 hover:bg-slate-200">Media / Files</button>
+          <button data-cms-tab="backup" onclick="switchCmsTab('backup')" class="cms-tab-btn rounded-xl px-4 py-2 text-xs font-bold transition-colors text-slate-600 hover:bg-slate-200">Backup / Reset</button>
+        </div>
+      </div>
+
+      <!-- Tab Content Area -->
+      <div class="flex-1 overflow-y-auto cms-scroll p-5 sm:p-7 space-y-6">
+
+        <!-- TAB 1: BRANDING & NAV -->
+        <div id="cms-tab-branding" class="cms-tab-panel space-y-5">
+          <div>
+            <h3 class="font-display text-xl font-extrabold text-brand-navy">Branding &amp; Navigation</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Update your brand name, upload a custom logo image, and customize the top navigation button.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Brand Name</label>
+              <input id="cmsBrandName" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-navy focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Nav CTA Button Text</label>
+              <input id="cmsNavCtaText" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-navy focus:outline-none" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Nav CTA Link (e.g., #products or https://...)</label>
+              <input id="cmsNavCtaLink" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-navy focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-slate-700">Custom Brand Logo Image</label>
+              <button type="button" onclick="resetLogoToDefault()" class="text-xs font-semibold text-brand-orange hover:underline">Reset to default SVG</button>
+            </div>
+            <div id="cmsLogoPreview" class="h-20 bg-white rounded-xl border border-slate-200 flex items-center justify-center p-2"></div>
+            <input id="cmsLogoFileInput" type="file" accept="image/*" class="block w-full text-xs text-slate-600 file:mr-3 file:rounded-full file:border-0 file:bg-brand-navy file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-brand-green cursor-pointer" />
+            <p class="text-[11px] text-slate-500">Upload a PNG, JPG, SVG, or WebP from your device to replace the default Nit Nit logo.</p>
+          </div>
+
+          <button type="button" onclick="saveBrandingTab()" class="rounded-full bg-brand-navy hover:bg-brand-green text-white px-6 py-2.5 text-sm font-semibold transition-colors">
+            Save Branding &amp; Nav
+          </button>
+        </div>
+
+        <!-- TAB 2: HERO SECTION -->
+        <div id="cms-tab-hero" class="cms-tab-panel hidden space-y-5">
+          <div>
+            <h3 class="font-display text-xl font-extrabold text-brand-navy">Hero Section</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Edit the hero headline, subheadline, buttons, overlay softness, and upload a background photo from your device.</p>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Hero Pill Label</label>
+              <input id="cmsHeroPill" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-navy focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Hero Headline</label>
+              <textarea id="cmsHeroHeadline" rows="2" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-navy focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Hero Subheadline</label>
+              <textarea id="cmsHeroSubheadline" rows="2" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-navy focus:outline-none"></textarea>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Primary Button Text</label>
+                <input id="cmsHeroPrimaryText" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-navy focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Secondary Button Text</label>
+                <input id="cmsHeroSecondaryText" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-navy focus:outline-none" />
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-xs font-bold text-slate-700">White Overlay Opacity (Softness)</label>
+                <span id="cmsOverlayValue" class="text-xs font-bold text-brand-navy">65%</span>
+              </div>
+              <input id="cmsHeroOverlay" type="range" min="0" max="95" value="65" class="w-full accent-brand-navy cursor-pointer" oninput="document.getElementById('cmsOverlayValue').textContent = this.value + '%'" />
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-slate-700">Hero Background Picture</label>
+              <button type="button" onclick="resetHeroBgToDefault()" class="text-xs font-semibold text-brand-orange hover:underline">Reset to 127786.jpg</button>
+            </div>
+            <div id="cmsHeroBgPreview" class="h-36 w-full rounded-xl border border-slate-200 bg-cover bg-center bg-white"></div>
+            <input id="cmsHeroBgFileInput" type="file" accept="image/*" class="block w-full text-xs text-slate-600 file:mr-3 file:rounded-full file:border-0 file:bg-brand-navy file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-brand-green cursor-pointer" />
+            <p class="text-[11px] text-slate-500">Pick any photo from your local files. It will be applied immediately as the hero background.</p>
+          </div>
+
+          <button type="button" onclick="saveHeroTab()" class="rounded-full bg-brand-navy hover:bg-brand-green text-white px-6 py-2.5 text-sm font-semibold transition-colors">
+            Save Hero Section
+          </button>
+        </div>
+
+        <!-- TAB 3: CATEGORIES -->
+        <div id="cms-tab-categories" class="cms-tab-panel hidden space-y-5">
+          <div>
+            <h3 class="font-display text-xl font-extrabold text-brand-navy">Product Categories</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Add, edit, or delete product categories and upload category images from your device.</p>
+          </div>
+
+          <form id="cmsCategoryForm" class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-4">
+            <input id="cmsCatId" type="hidden" />
+            <h4 id="cmsCatFormTitle" class="text-sm font-bold text-brand-navy">Add New Category</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Category Name</label>
+                <input id="cmsCatName" type="text" required placeholder="e.g., Home Care" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-brand-navy focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Slug (URL/filter key)</label>
+                <input id="cmsCatSlug" type="text" required placeholder="e.g., home" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-brand-navy focus:outline-none" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Description</label>
+                <textarea id="cmsCatDesc" rows="2" required placeholder="Short description of this category" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-brand-navy focus:outline-none"></textarea>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Category Image (Optional - local upload)</label>
+                <input id="cmsCatImgInput" type="file" accept="image/*" class="block w-full text-xs text-slate-600 file:mr-3 file:rounded-full file:border-0 file:bg-brand-navy file:px-4 file:py-1.5 file:text-xs file:font-semibold file:text-white cursor-pointer" />
+                <div id="cmsCatImgPreviewWrap" class="hidden mt-2 flex items-center gap-3">
+                  <img id="cmsCatImgPreview" src="" alt="Preview" class="h-14 w-20 object-cover rounded-lg border border-slate-200" />
+                  <button type="button" onclick="clearCatImgDraft()" class="text-xs font-semibold text-red-600 hover:underline">Remove image</button>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="submit" class="rounded-full bg-brand-navy hover:bg-brand-green text-white px-5 py-2 text-xs font-semibold transition-colors">Save Category</button>
+              <button type="button" onclick="resetCategoryForm()" class="rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100">Clear</button>
+            </div>
+          </form>
+
+          <div id="cmsCategoriesList" class="space-y-3">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- TAB 4: PRODUCTS -->
+        <div id="cms-tab-products" class="cms-tab-panel hidden space-y-5">
+          <div>
+            <h3 class="font-display text-xl font-extrabold text-brand-navy">Products Catalog</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Add, edit, or delete products with pricing, badges, and local product images.</p>
+          </div>
+
+          <form id="cmsProductForm" class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-4">
+            <input id="cmsProdId" type="hidden" />
+            <h4 id="cmsProdFormTitle" class="text-sm font-bold text-brand-navy">Add New Product</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Product Name</label>
+                <input id="cmsProdName" type="text" required placeholder="e.g., Nit Nit Toilet Wash" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-brand-navy focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Category</label>
+                <select id="cmsProdCategory" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-brand-navy focus:outline-none"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Size / Volume</label>
+                <input id="cmsProdSize" type="text" placeholder="e.g., 500ml / 750ml" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-brand-navy focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Price (Optional)</label>
+                <input id="cmsProdPrice" type="text" placeholder="e.g., ₦1,500" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-brand-navy focus:outline-none" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Badge (Optional, e.g. Best Seller, New)</label>
+                <input id="cmsProdBadge" type="text" placeholder="e.g., Best Seller" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-brand-navy focus:outline-none" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Short Description</label>
+                <textarea id="cmsProdDesc" rows="2" required placeholder="Describe this product..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-brand-navy focus:outline-none"></textarea>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Product Image (Optional - local upload)</label>
+                <input id="cmsProdImgInput" type="file" accept="image/*" class="block w-full text-xs text-slate-600 file:mr-3 file:rounded-full file:border-0 file:bg-brand-navy file:px-4 file:py-1.5 file:text-xs file:font-semibold file:text-white cursor-pointer" />
+                <div id="cmsProdImgPreviewWrap" class="hidden mt-2 flex items-center gap-3">
+                  <img id="cmsProdImgPreview" src="" alt="Preview" class="h-14 w-14 object-cover rounded-lg border border-slate-200" />
+                  <button type="button" onclick="clearProdImgDraft()" class="text-xs font-semibold text-red-600 hover:underline">Remove image</button>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="submit" class="rounded-full bg-brand-navy hover:bg-brand-green text-white px-5 py-2 text-xs font-semibold transition-colors">Save Product</button>
+              <button type="button" onclick="resetProductForm()" class="rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100">Clear</button>
+            </div>
+          </form>
+
+          <div id="cmsProductsList" class="space-y-3">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- TAB 5: ABOUT & CONTACT -->
+        <div id="cms-tab-about" class="cms-tab-panel hidden space-y-5">
+          <div>
+            <h3 class="font-display text-xl font-extrabold text-brand-navy">About Us &amp; Contact Details</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Edit the About section, contact info, wholesale button text, and footer copyright.</p>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">About Section Heading</label>
+              <input id="cmsAboutHeading" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-navy focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">About Section Body Text</label>
+              <textarea id="cmsAboutBody" rows="3" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-navy focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Wholesale CTA Button Text</label>
+              <input id="cmsAboutWholesaleText" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-navy focus:outline-none" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Contact Email</label>
+                <input id="cmsContactEmail" type="email" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-navy focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Phone Number</label>
+                <input id="cmsContactPhone" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-navy focus:outline-none" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Address / Location</label>
+                <input id="cmsContactAddress" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-navy focus:outline-none" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Footer Tagline</label>
+                <input id="cmsFooterTagline" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-navy focus:outline-none" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Footer Copyright Text</label>
+                <input id="cmsFooterCopyright" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-navy focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="saveAboutTab()" class="rounded-full bg-brand-navy hover:bg-brand-green text-white px-6 py-2.5 text-sm font-semibold transition-colors">
+            Save About &amp; Contact
+          </button>
+        </div>
+
+        <!-- TAB 6: MEDIA / FILE LIBRARY -->
+        <div id="cms-tab-media" class="cms-tab-panel hidden space-y-5">
+          <div>
+            <h3 class="font-display text-xl font-extrabold text-brand-navy">Media / File Library</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Upload images, PDFs (wholesale catalogs, brochures), or any local files to store in your CMS library.</p>
+          </div>
+
+          <div class="rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-6 text-center space-y-3">
+            <svg class="w-8 h-8 mx-auto text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+            </svg>
+            <p class="text-xs font-semibold text-slate-700">Choose one or more files from your computer/phone</p>
+            <input id="cmsMediaUploadInput" type="file" multiple class="block mx-auto text-xs text-slate-600 file:mr-3 file:rounded-full file:border-0 file:bg-brand-navy file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-brand-green cursor-pointer" />
+            <p class="text-[11px] text-slate-500">Tip: Keep individual files modest (under ~1.5 MB) to stay within browser localStorage limits.</p>
+          </div>
+
+          <div id="cmsMediaList" class="space-y-3">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- TAB 7: BACKUP / IMPORT-EXPORT / RESET -->
+        <div id="cms-tab-backup" class="cms-tab-panel hidden space-y-5">
+          <div>
+            <h3 class="font-display text-xl font-extrabold text-brand-navy">Backup, Import &amp; Reset</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Export your entire CMS configuration as a JSON file, restore from a backup, or reset everything back to defaults.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-3">
+              <h4 class="text-sm font-bold text-brand-navy">Export Configuration</h4>
+              <p class="text-xs text-slate-600">Download all text, products, categories, and uploaded media as a single JSON backup file.</p>
+              <button type="button" onclick="exportCmsJson()" class="rounded-full bg-brand-navy hover:bg-brand-green text-white px-5 py-2 text-xs font-semibold transition-colors">
+                Download JSON Backup
+              </button>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-3">
+              <h4 class="text-sm font-bold text-brand-navy">Import Configuration</h4>
+              <p class="text-xs text-slate-600">Restore a previously exported JSON backup file to move data between devices.</p>
+              <input id="cmsImportJsonInput" type="file" accept="application/json,.json" class="block w-full text-xs text-slate-600 file:mr-2 file:rounded-full file:border-0 file:bg-brand-green file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white cursor-pointer" />
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-red-200 bg-red-50 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h4 class="text-sm font-bold text-red-700">Reset to Factory Defaults</h4>
+              <p class="text-xs text-red-600/90 mt-0.5">Clears all saved CMS edits and uploaded files from localStorage.</p>
+            </div>
+            <button type="button" onclick="openResetConfirm()" class="shrink-0 rounded-full bg-red-600 hover:bg-red-700 text-white px-5 py-2 text-xs font-semibold transition-colors">
+              Reset to Defaults
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal (No native confirm()) -->
+  <div id="cmsConfirmModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center">
+      <h4 class="font-display text-lg font-extrabold text-brand-navy">Reset entire site?</h4>
+      <p class="mt-2 text-xs text-slate-600">This will restore default text, logo, hero image (`127786.jpg`), categories, and products, and clear uploaded files.</p>
+      <div class="mt-6 flex items-center justify-center gap-3">
+        <button type="button" onclick="closeResetConfirm()" class="rounded-full border border-slate-300 px-5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100">Cancel</button>
+        <button type="button" onclick="confirmResetToDefaults()" class="rounded-full bg-red-600 hover:bg-red-700 px-5 py-2 text-xs font-semibold text-white">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[70] hidden rounded-2xl bg-brand-navy text-white px-5 py-3 shadow-xl text-sm font-medium flex items-center gap-2">
+    <span class="h-2 w-2 rounded-full bg-brand-yellow"></span>
+    <span id="toastText">Saved</span>
+  </div>
+
+  <script>
+    const CMS_STORAGE_KEY = 'nitnit_cms_data_v1';
+    const CMS_AUTH_KEY = 'nitnit_cms_authed';
+    const CMS_PASSWORD = 'FANCYBINTA';
+
+    // Default SVG Logo Generator
+    function getDefaultLogoSvg(width = 118, height = 54, brandText = 'Nit Nit') {
+      const uid = Math.random().toString(36).slice(2, 7);
+      return `
+        <svg width="${width}" height="${height}" viewBox="0 0 220 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="transition-transform duration-200 group-hover:scale-105">
+          <defs>
+            <clipPath id="badgeCircle_${uid}">
+              <ellipse cx="110" cy="50" rx="92" ry="44" />
+            </clipPath>
+            <linearGradient id="warmSide_${uid}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F26522" />
+              <stop offset="55%" stop-color="#F5B800" />
+              <stop offset="100%" stop-color="#FFD426" />
+            </linearGradient>
+            <linearGradient id="greenSide_${uid}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#16803C" />
+              <stop offset="100%" stop-color="#48A83B" />
+            </linearGradient>
+          </defs>
+          <g clip-path="url(#badgeCircle_${uid})">
+            <rect x="0" y="0" width="110" height="100" fill="url(#warmSide_${uid})" />
+            <rect x="110" y="0" width="110" height="100" fill="url(#greenSide_${uid})" />
+            <circle cx="95" cy="52" r="68" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="6" />
+            <circle cx="125" cy="48" r="56" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="5" />
+          </g>
+          <text
+            x="110" y="64" text-anchor="middle"
+            font-family="'Plus Jakarta Sans', 'Inter', sans-serif"
+            font-weight="800" font-style="italic" font-size="44" letter-spacing="-2"
+            fill="#122B78" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"
+            style="paint-order: stroke fill;"
+          >${escapeHtml(brandText)}</text>
+          <text x="193" y="34" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#122B78">®</text>
+        </svg>
+      `;
+    }
+
+    // Default CMS Data
+    const DEFAULT_CMS_DATA = {
+      branding: {
+        brandName: 'Nit Nit',
+        logoDataUrl: '', // Empty uses default stylized SVG
+        navCtaText: 'Shop Now',
+        navCtaLink: '#products',
+      },
+      hero: {
+        pillText: 'Home & Personal Care',
+        headline: 'Everyday essentials for your skin and home.',
+        subheadline: 'Quality home cleaners and nourishing personal care, made for daily life.',
+        primaryCtaText: 'Explore Products',
+        secondaryCtaText: 'Wholesale Inquiries',
+        bgImage: '127786.jpg',
+        overlayOpacity: 65,
+      },
+      categories: [
+        {
+          id: 'cat_home',
+          name: 'Home Care',
+          slug: 'home',
+          description: 'Powerful, fresh-scented formulas built to cut through grease, lift stains, and keep bathrooms sparkling clean.',
+          image: '',
+        },
+        {
+          id: 'cat_personal',
+          name: 'Personal Care',
+          slug: 'personal',
+          description: 'Gentle, moisture-locking care crafted to nourish dry skin and protect lips through every season.',
+          image: '',
+        },
+      ],
+      products: [
+        {
+          id: 'p1',
+          name: 'Nit Nit Toilet Wash',
+          category: 'home',
+          size: '500ml / 750ml',
+          price: '',
+          badge: 'Best Seller',
+          description: 'Deep-cleaning, fresh-scented toilet wash that removes stubborn stains and eliminates odor fast.',
+          image: '',
+        },
+        {
+          id: 'p2',
+          name: 'Multi-Surface Cleaner',
+          category: 'home',
+          size: '500ml / 1L',
+          price: '',
+          badge: '',
+          description: 'Cuts through everyday kitchen grease and grime on tiles, sinks, countertops, and floors.',
+          image: '',
+        },
+        {
+          id: 'p3',
+          name: 'Power Disinfectant',
+          category: 'home',
+          size: '500ml / 1L',
+          price: '',
+          badge: '',
+          description: 'Trusted daily disinfectant leaving your home hygienically clean with a light, crisp fragrance.',
+          image: '',
+        },
+        {
+          id: 'p4',
+          name: 'Nit Nit Body Jelly',
+          category: 'personal',
+          size: '100g / 250g / 500g',
+          price: '',
+          badge: 'Popular',
+          description: 'Pure, soothing petroleum jelly that locks in moisture and protects dry skin all day long.',
+          image: '',
+        },
+        {
+          id: 'p5',
+          name: 'Nourishing Lip Balm',
+          category: 'personal',
+          size: '10g Pocket Jar',
+          price: '',
+          badge: '',
+          description: 'Smooth, non-sticky lip balm enriched to heal chapped lips and keep them soft in any weather.',
+          image: '',
+        },
+        {
+          id: 'p6',
+          name: 'Daily Moisturizers',
+          category: 'personal',
+          size: '200ml / 400ml',
+          price: '',
+          badge: 'New',
+          description: 'Fast-absorbing daily lotion made to nourish and keep every member of the family glowing.',
+          image: '',
+        },
+      ],
+      about: {
+        heading: 'Formulated for real homes and everyday family comfort.',
+        body: "At Nit Nit, we believe reliable hygiene and nourishing skincare shouldn't be a luxury. Every bottle and jar is crafted with dependable ingredients to deliver consistent results you can count on day after day.",
+        wholesaleCtaText: 'Request Wholesale Catalog',
+        email: 'hello@nitnitcare.com',
+        phone: '+234 800 000 0000',
+        address: 'Lagos, Nigeria',
+        footerTagline: 'Quality home cleaners and nourishing personal care, made for daily life.',
+        copyright: '© 2026 Nit Nit. All rights reserved.',
+      },
+      mediaLibrary: [], // { id, name, type, size, dataUrl, uploadedAt }
+    };
+
+    let cmsData = loadCmsData();
+    let activeFilter = 'all';
+    let catImgDraft = '';
+    let prodImgDraft = '';
+
+    // Safe HTML escaper
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+      }[m]));
+    }
+
+    // Load from localStorage
+    function loadCmsData() {
+      try {
+        const raw = localStorage.getItem(CMS_STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_CMS_DATA);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_CMS_DATA),
+          ...parsed,
+          branding: { ...DEFAULT_CMS_DATA.branding, ...(parsed.branding || {}) },
+          hero: { ...DEFAULT_CMS_DATA.hero, ...(parsed.hero || {}) },
+          about: { ...DEFAULT_CMS_DATA.about, ...(parsed.about || {}) },
+          categories: Array.isArray(parsed.categories) ? parsed.categories : structuredClone(DEFAULT_CMS_DATA.categories),
+          products: Array.isArray(parsed.products) ? parsed.products : structuredClone(DEFAULT_CMS_DATA.products),
+          mediaLibrary: Array.isArray(parsed.mediaLibrary) ? parsed.mediaLibrary : [],
+        };
+      } catch (err) {
+        console.warn('Could not load CMS data:', err);
+        return structuredClone(DEFAULT_CMS_DATA);
+      }
+    }
+
+    // Save to localStorage with quota protection
+    function persistCmsData() {
+      try {
+        localStorage.setItem(CMS_STORAGE_KEY, JSON.stringify(cmsData));
+        return true;
+      } catch (err) {
+        showToast('Storage full! Try removing large files or using smaller images.');
+        console.error('localStorage save failed:', err);
+        return false;
+      }
+    }
+
+    // Render Entire Front-End from cmsData
+    function renderFrontEnd() {
+      document.title = `${cmsData.branding.brandName} — ${cmsData.hero.headline}`;
+
+      // Nav & Footer Logos
+      const navLogo = document.getElementById('navLogoContainer');
+      const footerLogo = document.getElementById('footerLogoContainer');
+      if (cmsData.branding.logoDataUrl) {
+        navLogo.innerHTML = `<img src="${cmsData.branding.logoDataUrl}" alt="${escapeHtml(cmsData.branding.brandName)}" class="h-12 w-auto max-w-[160px] object-contain" />`;
+        footerLogo.innerHTML = `<img src="${cmsData.branding.logoDataUrl}" alt="${escapeHtml(cmsData.branding.brandName)}" class="h-11 w-auto max-w-[150px] object-contain" />`;
+      } else {
+        navLogo.innerHTML = getDefaultLogoSvg(118, 54, cmsData.branding.brandName);
+        footerLogo.innerHTML = getDefaultLogoSvg(108, 48, cmsData.branding.brandName);
+      }
+
+      // Nav CTA
+      const navCta = document.getElementById('navCtaBtn');
+      const mobileNavCta = document.getElementById('mobileNavCtaBtn');
+      navCta.textContent = cmsData.branding.navCtaText;
+      navCta.href = cmsData.branding.navCtaLink || '#products';
+      mobileNavCta.textContent = cmsData.branding.navCtaText;
+      mobileNavCta.href = cmsData.branding.navCtaLink || '#products';
+
+      // Hero
+      document.getElementById('heroPillText').textContent = cmsData.hero.pillText;
+      document.getElementById('heroHeadline').textContent = cmsData.hero.headline;
+      document.getElementById('heroSubheadline').textContent = cmsData.hero.subheadline;
+      document.getElementById('heroPrimaryCtaText').textContent = cmsData.hero.primaryCtaText;
+      document.getElementById('heroSecondaryCta').textContent = cmsData.hero.secondaryCtaText;
+      document.getElementById('heroBgImage').style.backgroundImage = `url('${cmsData.hero.bgImage || '127786.jpg'}')`;
+      document.getElementById('heroOverlay').style.opacity = Math.max(0, Math.min(0.95, (cmsData.hero.overlayOpacity ?? 65) / 100));
+
+      // Categories Count & Cards
+      document.getElementById('trustCategoryCount').textContent = `${cmsData.categories.length} ${cmsData.categories.length === 1 ? 'Line' : 'Lines'}`;
+      renderCategories();
+      renderFilterTabs();
+      renderProducts();
+
+      // Wholesale select options
+      const wsSelect = document.getElementById('wholesaleCategorySelect');
+      wsSelect.innerHTML = `<option>All Product Categories</option>` +
+        cmsData.categories.map((c) => `<option>${escapeHtml(c.name)}</option>`).join('');
+
+      // About & Contact & Footer
+      document.getElementById('catalogHeading').textContent = `Popular ${cmsData.branding.brandName} Essentials`;
+      document.getElementById('aboutEyebrow').textContent = `About ${cmsData.branding.brandName}`;
+      document.getElementById('aboutHeading').textContent = cmsData.about.heading;
+      document.getElementById('aboutBody').textContent = cmsData.about.body;
+      document.getElementById('aboutWholesaleBtn').textContent = cmsData.about.wholesaleCtaText;
+
+      const emailHref = `mailto:${cmsData.about.email}`;
+      const aboutEmail = document.getElementById('aboutEmailLink');
+      aboutEmail.textContent = cmsData.about.email;
+      aboutEmail.href = emailHref;
+
+      const footerEmail = document.getElementById('footerEmailLink');
+      footerEmail.textContent = cmsData.about.email;
+      footerEmail.href = emailHref;
+
+      document.getElementById('footerPhone').textContent = cmsData.about.phone;
+      document.getElementById('footerAddress').textContent = cmsData.about.address;
+      document.getElementById('footerTagline').textContent = cmsData.about.footerTagline;
+      document.getElementById('footerCopyright').textContent = cmsData.about.copyright;
+    }
+
+    function renderCategories() {
+      const grid = document.getElementById('categoriesGrid');
+      const themes = [
+        { bg: 'from-emerald-50 to-green-100/70 border-emerald-200/70', iconBg: 'bg-brand-green', text: 'text-brand-green' },
+        { bg: 'from-amber-50 to-orange-100/70 border-amber-200/80', iconBg: 'bg-brand-orange', text: 'text-brand-orange' },
+        { bg: 'from-blue-50 to-indigo-100/70 border-blue-200/80', iconBg: 'bg-brand-navy', text: 'text-brand-navy' },
+      ];
+
+      grid.innerHTML = cmsData.categories.map((cat, idx) => {
+        const t = themes[idx % themes.length];
+        const count = cmsData.products.filter((p) => p.category === cat.slug).length;
+        const imageBlock = cat.image
+          ? `<img src="${cat.image}" alt="${escapeHtml(cat.name)}" class="mt-5 h-44 w-full object-cover rounded-2xl border border-white/80 shadow-sm" />`
+          : '';
+
+        return `
+          <div
+            onclick="setFilter('${escapeHtml(cat.slug)}'); document.getElementById('products').scrollIntoView({behavior: 'smooth'});"
+            class="cursor-pointer group relative overflow-hidden rounded-3xl bg-gradient-to-br ${t.bg} border p-8 sm:p-10 transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
+          >
+            <div class="flex items-start justify-between">
+              <div class="inline-flex h-14 w-14 items-center justify-center rounded-2xl ${t.iconBg} text-white shadow-md">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                </svg>
+              </div>
+              <span class="rounded-full bg-white/85 px-3 py-1 text-xs font-semibold ${t.text}">${count} ${count === 1 ? 'Product' : 'Products'}</span>
+            </div>
+            <h3 class="mt-6 font-display text-2xl font-extrabold text-brand-navy">${escapeHtml(cat.name)}</h3>
+            <p class="mt-2 text-slate-700 leading-relaxed">${escapeHtml(cat.description)}</p>
+            ${imageBlock}
+            <div class="mt-6 inline-flex items-center gap-1.5 text-sm font-bold ${t.text} group-hover:translate-x-1 transition-transform">
+              Browse ${escapeHtml(cat.name)}
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderFilterTabs() {
+      const tabs = document.getElementById('filterTabs');
+      const allActive = activeFilter === 'all';
+      let html = `
+        <button
+          onclick="setFilter('all')"
+          class="rounded-full px-5 py-2 text-sm font-semibold transition-all duration-200 ${allActive ? 'bg-brand-navy text-white' : 'text-slate-600 hover:text-brand-navy'}"
+        >All</button>
+      `;
+      html += cmsData.categories.map((cat) => {
+        const isActive = activeFilter === cat.slug;
+        return `
+          <button
+            onclick="setFilter('${escapeHtml(cat.slug)}')"
+            class="rounded-full px-5 py-2 text-sm font-semibold transition-all duration-200 ${isActive ? 'bg-brand-navy text-white' : 'text-slate-600 hover:text-brand-navy'}"
+          >${escapeHtml(cat.name)}</button>
+        `;
+      }).join('');
+      tabs.innerHTML = html;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const filtered = activeFilter === 'all'
+        ? cmsData.products
+        : cmsData.products.filter((p) => p.category === activeFilter);
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500 text-sm">No products found in this category yet. Add some inside the CMS Admin Panel!</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((product) => {
+        const catObj = cmsData.categories.find((c) => c.slug === product.category);
+        const catLabel = catObj ? catObj.name : product.category;
+        const isPersonal = product.category === 'personal';
+        const badgeColor = isPersonal ? 'bg-amber-100 text-brand-orange' : 'bg-emerald-100 text-brand-green';
+        const accentBar = isPersonal ? 'bg-brand-orange' : 'bg-brand-green';
+
+        const imgHtml = product.image
+          ? `<img src="${product.image}" alt="${escapeHtml(product.name)}" class="w-full h-48 object-cover border-b border-slate-100" />`
+          : '';
+
+        return `
+          <div class="group bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+            <div class="h-2 w-full ${accentBar}"></div>
+            ${imgHtml}
+            <div class="p-7 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="rounded-full px-3 py-1 text-xs font-bold ${badgeColor}">${escapeHtml(catLabel)}</span>
+                ${product.badge ? `<span class="rounded-full bg-brand-navy text-white px-2.5 py-0.5 text-[11px] font-bold">${escapeHtml(product.badge)}</span>` : ''}
+                ${product.size ? `<span class="text-xs font-semibold text-slate-400 ml-auto">${escapeHtml(product.size)}</span>` : ''}
+              </div>
+              <h3 class="mt-4 font-display text-xl font-extrabold text-brand-navy group-hover:text-brand-green transition-colors">
+                ${escapeHtml(product.name)}
+              </h3>
+              ${product.price ? `<p class="mt-1 text-base font-bold text-brand-green">${escapeHtml(product.price)}</p>` : ''}
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed flex-1">
+                ${escapeHtml(product.description)}
+              </p>
+              <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <button
+                  type="button"
+                  onclick="showToast('${escapeHtml(product.name)} selected for inquiry')"
+                  class="text-sm font-bold text-brand-navy hover:text-brand-orange transition-colors inline-flex items-center gap-1"
+                >
+                  Request Info
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setFilter(filter) {
+      activeFilter = filter;
+      renderFilterTabs();
+      renderProducts();
+    }
+
+    // =====================
+    //   CMS ACCESS & AUTH
+    // =====================
+    function openCmsAccess() {
+      if (sessionStorage.getItem(CMS_AUTH_KEY) === 'true') {
+        openCmsDashboard();
+      } else {
+        document.getElementById('cmsLoginError').classList.add('hidden');
+        document.getElementById('cmsPasswordInput').value = '';
+        document.getElementById('cmsLoginModal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('cmsPasswordInput').focus(), 100);
+      }
+    }
+
+    function closeCmsLogin() {
+      document.getElementById('cmsLoginModal').classList.add('hidden');
+    }
+
+    document.getElementById('cmsLoginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('cmsPasswordInput').value;
+      if (val === CMS_PASSWORD) {
+        sessionStorage.setItem(CMS_AUTH_KEY, 'true');
+        closeCmsLogin();
+        openCmsDashboard();
+        showToast('Welcome to Nit Nit CMS');
+      } else {
+        document.getElementById('cmsLoginError').classList.remove('hidden');
+      }
+    });
+
+    function openCmsDashboard() {
+      populateCmsForms();
+      document.getElementById('cmsDashboard').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeCmsDashboard() {
+      document.getElementById('cmsDashboard').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function logoutCms() {
+      sessionStorage.removeItem(CMS_AUTH_KEY);
+      closeCmsDashboard();
+      showToast('Logged out of CMS');
+    }
+
+    function switchCmsTab(tabName) {
+      document.querySelectorAll('.cms-tab-panel').forEach((p) => p.classList.add('hidden'));
+      document.getElementById(`cms-tab-${tabName}`).classList.remove('hidden');
+      document.querySelectorAll('.cms-tab-btn').forEach((btn) => {
+        if (btn.dataset.cmsTab === tabName) {
+          btn.classList.add('bg-brand-navy', 'text-white');
+          btn.classList.remove('text-slate-600', 'hover:bg-slate-200');
+        } else {
+          btn.classList.remove('bg-brand-navy', 'text-white');
+          btn.classList.add('text-slate-600', 'hover:bg-slate-200');
+        }
+      });
+    }
+
+    // Populate all CMS inputs with current state
+    function populateCmsForms() {
+      // Branding
+      document.getElementById('cmsBrandName').value = cmsData.branding.brandName;
+      document.getElementById('cmsNavCtaText').value = cmsData.branding.navCtaText;
+      document.getElementById('cmsNavCtaLink').value = cmsData.branding.navCtaLink;
+      document.getElementById('cmsLogoPreview').innerHTML = cmsData.branding.logoDataUrl
+        ? `<img src="${cmsData.branding.logoDataUrl}" class="max-h-16 object-contain" alt="Custom Logo" />`
+        : getDefaultLogoSvg(118, 54, cmsData.branding.brandName);
+
+      // Hero
+      document.getElementById('cmsHeroPill').value = cmsData.hero.pillText;
+      document.getElementById('cmsHeroHeadline').value = cmsData.hero.headline;
+      document.getElementById('cmsHeroSubheadline').value = cmsData.hero.subheadline;
+      document.getElementById('cmsHeroPrimaryText').value = cmsData.hero.primaryCtaText;
+      document.getElementById('cmsHeroSecondaryText').value = cmsData.hero.secondaryCtaText;
+      document.getElementById('cmsHeroOverlay').value = cmsData.hero.overlayOpacity;
+      document.getElementById('cmsOverlayValue').textContent = `${cmsData.hero.overlayOpacity}%`;
+      document.getElementById('cmsHeroBgPreview').style.backgroundImage = `url('${cmsData.hero.bgImage || '127786.jpg'}')`;
+
+      // About & Contact
+      document.getElementById('cmsAboutHeading').value = cmsData.about.heading;
+      document.getElementById('cmsAboutBody').value = cmsData.about.body;
+      document.getElementById('cmsAboutWholesaleText').value = cmsData.about.wholesaleCtaText;
+      document.getElementById('cmsContactEmail').value = cmsData.about.email;
+      document.getElementById('cmsContactPhone').value = cmsData.about.phone;
+      document.getElementById('cmsContactAddress').value = cmsData.about.address;
+      document.getElementById('cmsFooterTagline').value = cmsData.about.footerTagline;
+      document.getElementById('cmsFooterCopyright').value = cmsData.about.copyright;
+
+      renderCmsCategoriesList();
+      renderCmsProductCategoryOptions();
+      renderCmsProductsList();
+      renderCmsMediaList();
+    }
+
+    // Helper: Read file as Data URL
+    function readFileAsDataUrl(file, callback) {
+      const reader = new FileReader();
+      reader.onload = () => callback(reader.result);
+      reader.onerror = () => showToast('Failed to read file.');
+      reader.readAsDataURL(file);
+    }
+
+    // --- Branding Handlers ---
+    document.getElementById('cmsLogoFileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      readFileAsDataUrl(file, (dataUrl) => {
+        cmsData.branding.logoDataUrl = dataUrl;
+        if (persistCmsData()) {
+          renderFrontEnd();
+          populateCmsForms();
+          showToast('Custom logo uploaded & applied!');
+        }
+      });
+    });
+
+    function resetLogoToDefault() {
+      cmsData.branding.logoDataUrl = '';
+      document.getElementById('cmsLogoFileInput').value = '';
+      persistCmsData();
+      renderFrontEnd();
+      populateCmsForms();
+      showToast('Logo reset to default SVG');
+    }
+
+    function saveBrandingTab() {
+      cmsData.branding.brandName = document.getElementById('cmsBrandName').value.trim() || 'Nit Nit';
+      cmsData.branding.navCtaText = document.getElementById('cmsNavCtaText').value.trim() || 'Shop Now';
+      cmsData.branding.navCtaLink = document.getElementById('cmsNavCtaLink').value.trim() || '#products';
+      if (persistCmsData()) {
+        renderFrontEnd();
+        populateCmsForms();
+        showToast('Branding & Navigation saved');
+      }
+    }
+
+    // --- Hero Handlers ---
+    document.getElementById('cmsHeroBgFileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      readFileAsDataUrl(file, (dataUrl) => {
+        cmsData.hero.bgImage = dataUrl;
+        if (persistCmsData()) {
+          renderFrontEnd();
+          document.getElementById('cmsHeroBgPreview').style.backgroundImage = `url('${dataUrl}')`;
+          showToast('Hero background image updated!');
+        }
+      });
+    });
+
+    function resetHeroBgToDefault() {
+      cmsData.hero.bgImage = '127786.jpg';
+      document.getElementById('cmsHeroBgFileInput').value = '';
+      persistCmsData();
+      renderFrontEnd();
+      document.getElementById('cmsHeroBgPreview').style.backgroundImage = `url('127786.jpg')`;
+      showToast('Hero image reset to 127786.jpg');
+    }
+
+    function saveHeroTab() {
+      cmsData.hero.pillText = document.getElementById('cmsHeroPill').value.trim();
+      cmsData.hero.headline = document.getElementById('cmsHeroHeadline').value.trim();
+      cmsData.hero.subheadline = document.getElementById('cmsHeroSubheadline').value.trim();
+      cmsData.hero.primaryCtaText = document.getElementById('cmsHeroPrimaryText').value.trim();
+      cmsData.hero.secondaryCtaText = document.getElementById('cmsHeroSecondaryText').value.trim();
+      cmsData.hero.overlayOpacity = Number(document.getElementById('cmsHeroOverlay').value);
+      if (persistCmsData()) {
+        renderFrontEnd();
+        showToast('Hero section saved');
+      }
+    }
+
+    // --- Categories CRUD ---
+    document.getElementById('cmsCatImgInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      readFileAsDataUrl(file, (dataUrl) => {
+        catImgDraft = dataUrl;
+        document.getElementById('cmsCatImgPreview').src = dataUrl;
+        document.getElementById('cmsCatImgPreviewWrap').classList.remove('hidden');
+      });
+    });
+
+    function clearCatImgDraft() {
+      catImgDraft = '';
+      document.getElementById('cmsCatImgInput').value = '';
+      document.getElementById('cmsCatImgPreviewWrap').classList.add('hidden');
+    }
+
+    function resetCategoryForm() {
+      document.getElementById('cmsCatId').value = '';
+      document.getElementById('cmsCatFormTitle').textContent = 'Add New Category';
+      document.getElementById('cmsCatName').value = '';
+      document.getElementById('cmsCatSlug').value = '';
+      document.getElementById('cmsCatDesc').value = '';
+      clearCatImgDraft();
+    }
+
+    document.getElementById('cmsCategoryForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('cmsCatId').value;
+      const name = document.getElementById('cmsCatName').value.trim();
+      const slug = document.getElementById('cmsCatSlug').value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '');
+      const description = document.getElementById('cmsCatDesc').value.trim();
+
+      if (!slug) {
+        showToast('Please enter a valid slug (letters/numbers).');
+        return;
+      }
+
+      if (id) {
+        const idx = cmsData.categories.findIndex((c) => c.id === id);
+        if (idx !== -1) {
+          cmsData.categories[idx] = { ...cmsData.categories[idx], name, slug, description, image: catImgDraft };
+        }
+      } else {
+        cmsData.categories.push({ id: `cat_${Date.now()}`, name, slug, description, image: catImgDraft });
+      }
+
+      if (persistCmsData()) {
+        renderFrontEnd();
+        renderCmsCategoriesList();
+        renderCmsProductCategoryOptions();
+        resetCategoryForm();
+        showToast('Category saved');
+      }
+    });
+
+    function editCategory(id) {
+      const cat = cmsData.categories.find((c) => c.id === id);
+      if (!cat) return;
+      document.getElementById('cmsCatId').value = cat.id;
+      document.getElementById('cmsCatFormTitle').textContent = `Edit Category: ${cat.name}`;
+      document.getElementById('cmsCatName').value = cat.name;
+      document.getElementById('cmsCatSlug').value = cat.slug;
+      document.getElementById('cmsCatDesc').value = cat.description;
+      catImgDraft = cat.image || '';
+      if (catImgDraft) {
+        document.getElementById('cmsCatImgPreview').src = catImgDraft;
+        document.getElementById('cmsCatImgPreviewWrap').classList.remove('hidden');
+      } else {
+        document.getElementById('cmsCatImgPreviewWrap').classList.add('hidden');
+      }
+    }
+
+    function deleteCategory(id) {
+      cmsData.categories = cmsData.categories.filter((c) => c.id !== id);
+      if (persistCmsData()) {
+        if (activeFilter !== 'all' && !cmsData.categories.some((c) => c.slug === activeFilter)) activeFilter = 'all';
+        renderFrontEnd();
+        renderCmsCategoriesList();
+        renderCmsProductCategoryOptions();
+        showToast('Category deleted');
+      }
+    }
+
+    function renderCmsCategoriesList() {
+      const list = document.getElementById('cmsCategoriesList');
+      list.innerHTML = cmsData.categories.map((cat) => `
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            ${cat.image ? `<img src="${cat.image}" class="h-12 w-12 rounded-xl object-cover shrink-0 border border-slate-200" />` : `<div class="h-12 w-12 rounded-xl bg-emerald-50 text-brand-green flex items-center justify-center font-bold text-xs shrink-0">${escapeHtml(cat.slug.slice(0,2).toUpperCase())}</div>`}
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-brand-navy truncate">${escapeHtml(cat.name)} <span class="text-xs font-normal text-slate-400">(${escapeHtml(cat.slug)})</span></p>
+              <p class="text-xs text-slate-500 truncate">${escapeHtml(cat.description)}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="editCategory('${cat.id}')" class="rounded-lg bg-slate-100 hover:bg-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700">Edit</button>
+            <button type="button" onclick="deleteCategory('${cat.id}')" class="rounded-lg bg-red-50 hover:bg-red-100 px-3 py-1.5 text-xs font-semibold text-red-600">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // --- Products CRUD ---
+    function renderCmsProductCategoryOptions() {
+      const select = document.getElementById('cmsProdCategory');
+      select.innerHTML = cmsData.categories.map((c) => `<option value="${escapeHtml(c.slug)}">${escapeHtml(c.name)}</option>`).join('');
+    }
+
+    document.getElementById('cmsProdImgInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      readFileAsDataUrl(file, (dataUrl) => {
+        prodImgDraft = dataUrl;
+        document.getElementById('cmsProdImgPreview').src = dataUrl;
+        document.getElementById('cmsProdImgPreviewWrap').classList.remove('hidden');
+      });
+    });
+
+    function clearProdImgDraft() {
+      prodImgDraft = '';
+      document.getElementById('cmsProdImgInput').value = '';
+      document.getElementById('cmsProdImgPreviewWrap').classList.add('hidden');
+    }
+
+    function resetProductForm() {
+      document.getElementById('cmsProdId').value = '';
+      document.getElementById('cmsProdFormTitle').textContent = 'Add New Product';
+      document.getElementById('cmsProdName').value = '';
+      document.getElementById('cmsProdSize').value = '';
+      document.getElementById('cmsProdPrice').value = '';
+      document.getElementById('cmsProdBadge').value = '';
+      document.getElementById('cmsProdDesc').value = '';
+      clearProdImgDraft();
+    }
+
+    document.getElementById('cmsProductForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('cmsProdId').value;
+      const productObj = {
+        id: id || `p_${Date.now()}`,
+        name: document.getElementById('cmsProdName').value.trim(),
+        category: document.getElementById('cmsProdCategory').value,
+        size: document.getElementById('cmsProdSize').value.trim(),
+        price: document.getElementById('cmsProdPrice').value.trim(),
+        badge: document.getElementById('cmsProdBadge').value.trim(),
+        description: document.getElementById('cmsProdDesc').value.trim(),
+        image: prodImgDraft,
+      };
+
+      if (id) {
+        const idx = cmsData.products.findIndex((p) => p.id === id);
+        if (idx !== -1) cmsData.products[idx] = productObj;
+      } else {
+        cmsData.products.unshift(productObj);
+      }
+
+      if (persistCmsData()) {
+        renderFrontEnd();
+        renderCmsProductsList();
+        resetProductForm();
+        showToast('Product saved');
+      }
+    });
+
+    function editProduct(id) {
+      const p = cmsData.products.find((item) => item.id === id);
+      if (!p) return;
+      document.getElementById('cmsProdId').value = p.id;
+      document.getElementById('cmsProdFormTitle').textContent = `Edit Product: ${p.name}`;
+      document.getElementById('cmsProdName').value = p.name;
+      document.getElementById('cmsProdCategory').value = p.category;
+      document.getElementById('cmsProdSize').value = p.size || '';
+      document.getElementById('cmsProdPrice').value = p.price || '';
+      document.getElementById('cmsProdBadge').value = p.badge || '';
+      document.getElementById('cmsProdDesc').value = p.description || '';
+      prodImgDraft = p.image || '';
+      if (prodImgDraft) {
+        document.getElementById('cmsProdImgPreview').src = prodImgDraft;
+        document.getElementById('cmsProdImgPreviewWrap').classList.remove('hidden');
+      } else {
+        document.getElementById('cmsProdImgPreviewWrap').classList.add('hidden');
+      }
+    }
+
+    function deleteProduct(id) {
+      cmsData.products = cmsData.products.filter((p) => p.id !== id);
+      if (persistCmsData()) {
+        renderFrontEnd();
+        renderCmsProductsList();
+        showToast('Product deleted');
+      }
+    }
+
+    function renderCmsProductsList() {
+      const list = document.getElementById('cmsProductsList');
+      list.innerHTML = cmsData.products.map((p) => `
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            ${p.image ? `<img src="${p.image}" class="h-12 w-12 rounded-xl object-cover shrink-0 border border-slate-200" />` : `<div class="h-12 w-12 rounded-xl bg-amber-50 text-brand-orange flex items-center justify-center font-bold text-xs shrink-0">SKU</div>`}
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-brand-navy truncate">${escapeHtml(p.name)} ${p.price ? `<span class="text-brand-green font-semibold">· ${escapeHtml(p.price)}</span>` : ''}</p>
+              <p class="text-xs text-slate-500 truncate">${escapeHtml(p.category)} ${p.size ? `· ${escapeHtml(p.size)}` : ''} ${p.badge ? `· [${escapeHtml(p.badge)}]` : ''}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="editProduct('${p.id}')" class="rounded-lg bg-slate-100 hover:bg-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700">Edit</button>
+            <button type="button" onclick="deleteProduct('${p.id}')" class="rounded-lg bg-red-50 hover:bg-red-100 px-3 py-1.5 text-xs font-semibold text-red-600">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // --- About & Contact ---
+    function saveAboutTab() {
+      cmsData.about.heading = document.getElementById('cmsAboutHeading').value.trim();
+      cmsData.about.body = document.getElementById('cmsAboutBody').value.trim();
+      cmsData.about.wholesaleCtaText = document.getElementById('cmsAboutWholesaleText').value.trim();
+      cmsData.about.email = document.getElementById('cmsContactEmail').value.trim();
+      cmsData.about.phone = document.getElementById('cmsContactPhone').value.trim();
+      cmsData.about.address = document.getElementById('cmsContactAddress').value.trim();
+      cmsData.about.footerTagline = document.getElementById('cmsFooterTagline').value.trim();
+      cmsData.about.copyright = document.getElementById('cmsFooterCopyright').value.trim();
+      if (persistCmsData()) {
+        renderFrontEnd();
+        showToast('About & Contact details saved');
+      }
+    }
+
+    // --- Media / File Library ---
+    document.getElementById('cmsMediaUploadInput').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      files.forEach((file) => {
+        readFileAsDataUrl(file, (dataUrl) => {
+          cmsData.mediaLibrary.unshift({
+            id: `file_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            name: file.name,
+            type: file.type || 'application/octet-stream',
+            size: file.size,
+            dataUrl,
+            uploadedAt: new Date().toLocaleDateString(),
+          });
+          if (persistCmsData()) {
+            renderCmsMediaList();
+            showToast(`Uploaded ${file.name}`);
+          } else {
+            cmsData.mediaLibrary.shift();
+          }
+        });
+      });
+      e.target.value = '';
+    });
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1048576) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / 1048576).toFixed(2)} MB`;
+    }
+
+    function copyMediaRef(id) {
+      const file = cmsData.mediaLibrary.find((f) => f.id === id);
+      if (!file) return;
+      const ta = document.createElement('textarea');
+      ta.value = file.name;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(`Copied "${file.name}"`);
+    }
+
+    function deleteMediaFile(id) {
+      cmsData.mediaLibrary = cmsData.mediaLibrary.filter((f) => f.id !== id);
+      persistCmsData();
+      renderCmsMediaList();
+      showToast('File removed from library');
+    }
+
+    function renderCmsMediaList() {
+      const list = document.getElementById('cmsMediaList');
+      if (!cmsData.mediaLibrary.length) {
+        list.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">No files uploaded yet.</p>`;
+        return;
+      }
+      list.innerHTML = cmsData.mediaLibrary.map((f) => {
+        const isImg = f.type.startsWith('image/');
+        return `
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+              ${isImg
+                ? `<img src="${f.dataUrl}" class="h-12 w-12 rounded-xl object-cover shrink-0 border border-slate-200" />`
+                : `<div class="h-12 w-12 rounded-xl bg-slate-100 text-brand-navy flex items-center justify-center font-bold text-[10px] shrink-0 uppercase">${escapeHtml(f.name.split('.').pop() || 'FILE')}</div>`}
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-brand-navy truncate">${escapeHtml(f.name)}</p>
+                <p class="text-xs text-slate-500 truncate">${formatBytes(f.size)} · ${escapeHtml(f.uploadedAt)}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 flex-wrap justify-end">
+              <a href="${f.dataUrl}" download="${escapeHtml(f.name)}" class="rounded-lg bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 text-xs font-semibold text-brand-green">Download</a>
+              <button type="button" onclick="copyMediaRef('${f.id}')" class="rounded-lg bg-slate-100 hover:bg-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700">Copy Name</button>
+              <button type="button" onclick="deleteMediaFile('${f.id}')" class="rounded-lg bg-red-50 hover:bg-red-100 px-3 py-1.5 text-xs font-semibold text-red-600">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- Backup / Export / Import / Reset ---
+    function exportCmsJson() {
+      const blob = new Blob([JSON.stringify(cmsData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `nitnit-cms-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON downloaded');
+    }
+
+    document.getElementById('cmsImportJsonInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (!imported.branding || !imported.hero) {
+            throw new Error('Invalid backup format');
+          }
+          cmsData = imported;
+          if (persistCmsData()) {
+            renderFrontEnd();
+            populateCmsForms();
+            showToast('Backup restored successfully!');
+          }
+        } catch (err) {
+          showToast('Invalid JSON backup file.');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    function openResetConfirm() {
+      document.getElementById('cmsConfirmModal').classList.remove('hidden');
+    }
+    function closeResetConfirm() {
+      document.getElementById('cmsConfirmModal').classList.add('hidden');
+    }
+    function confirmResetToDefaults() {
+      cmsData = structuredClone(DEFAULT_CMS_DATA);
+      localStorage.removeItem(CMS_STORAGE_KEY);
+      activeFilter = 'all';
+      closeResetConfirm();
+      renderFrontEnd();
+      populateCmsForms();
+      showToast('Site reset to factory defaults');
+    }
+
+    // --- Mobile Menu, Wholesale Modal, Toast ---
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    function openWholesaleModal() {
+      document.getElementById('wholesaleModal').classList.remove('hidden');
+      document.getElementById('wholesaleSuccess').classList.add('hidden');
+      document.getElementById('wholesaleForm').classList.remove('hidden');
+    }
+    function closeWholesaleModal() {
+      document.getElementById('wholesaleModal').classList.add('hidden');
+    }
+    document.getElementById('wholesaleForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('wholesaleForm').classList.add('hidden');
+      document.getElementById('wholesaleSuccess').classList.remove('hidden');
+      setTimeout(closeWholesaleModal, 2200);
+    });
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    // Initialize Site
+    renderFrontEnd();
+  </script>
+</body>
+</html>
